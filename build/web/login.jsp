@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Ocean View Resort</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --ocean-deep: #0a1628;
+            --ocean-mid: #0d2240;
+            --ocean-light: #1a3a5c;
+            --teal: #00c5b3;
+            --teal-glow: rgba(0, 197, 179, 0.15);
+            --gold: #c9a84c;
+            --white: #f0f4f8;
+            --muted: rgba(240, 244, 248, 0.5);
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background: var(--ocean-deep);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated ocean background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 80%, rgba(0, 100, 160, 0.25) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 20%, rgba(0, 197, 179, 0.1) 0%, transparent 55%),
+                radial-gradient(ellipse 100% 80% at 50% 100%, rgba(10, 22, 40, 0.9) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Floating wave orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            pointer-events: none;
+            z-index: 0;
+            animation: drift 12s ease-in-out infinite;
+        }
+        .orb-1 {
+            width: 400px; height: 400px;
+            background: rgba(0, 90, 150, 0.18);
+            top: -100px; left: -100px;
+            animation-delay: 0s;
+        }
+        .orb-2 {
+            width: 300px; height: 300px;
+            background: rgba(0, 197, 179, 0.1);
+            bottom: -80px; right: -80px;
+            animation-delay: -6s;
+        }
+        .orb-3 {
+            width: 250px; height: 250px;
+            background: rgba(201, 168, 76, 0.06);
+            top: 40%; left: 60%;
+            animation-delay: -3s;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -20px) scale(1.05); }
+            66% { transform: translate(-20px, 30px) scale(0.95); }
+        }
+
+        /* Grid lines */
+        .grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 197, 179, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 197, 179, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+        }
+
+        /* Main card */
+        .card {
+            position: relative;
+            z-index: 10;
+            width: 420px;
+            padding: 52px 48px;
+            background: rgba(13, 34, 64, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(0, 197, 179, 0.12);
+            border-radius: 20px;
+            box-shadow:
+                0 40px 80px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255,255,255,0.04) inset,
+                0 1px 0 rgba(255,255,255,0.08) inset;
+            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Brand header */
+        .brand {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .brand-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 16px;
+            background: linear-gradient(135deg, var(--teal), #0099cc);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0, 197, 179, 0.3);
+            animation: iconPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { box-shadow: 0 8px 24px rgba(0, 197, 179, 0.3); }
+            50% { box-shadow: 0 8px 36px rgba(0, 197, 179, 0.5); }
+        }
+
+        .brand-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        .brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 6px;
+        }
+
+        .brand-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 300;
+            color: var(--white);
+            letter-spacing: 0.02em;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 32px 0;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 197, 179, 0.2), transparent);
+        }
+        .divider-dot {
+            width: 4px; height: 4px;
+            border-radius: 50%;
+            background: var(--gold);
+            opacity: 0.6;
+        }
+
+        /* Form */
+        .form-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(0, 197, 179, 0.4);
+            pointer-events: none;
+            transition: color 0.3s;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 16px 14px 46px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            color: var(--white);
+            font-family: 'Jost', sans-serif;
+            font-size: 15px;
+            font-weight: 300;
+            letter-spacing: 0.02em;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: rgba(240, 244, 248, 0.25);
+        }
+
+        input:focus {
+            background: rgba(0, 197, 179, 0.06);
+            border-color: rgba(0, 197, 179, 0.4);
+            box-shadow: 0 0 0 3px rgba(0, 197, 179, 0.08), 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        input:focus + .focus-line {
+            width: 100%;
+        }
+
+        .form-group:focus-within .input-icon {
+            color: var(--teal);
+        }
+
+        /* Forgot password */
+        .forgot {
+            text-align: right;
+            margin-top: -12px;
+            margin-bottom: 28px;
+        }
+        .forgot a {
+            font-size: 12px;
+            color: var(--muted);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+            transition: color 0.3s;
+        }
+        .forgot a:hover { color: var(--teal); }
+
+        /* Submit button */
+        button[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--teal) 0%, #0099cc 100%);
+            border: none;
+            border-radius: 10px;
+            color: var(--ocean-deep);
+            font-family: 'Jost', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 197, 179, 0.25);
+        }
+
+        button[type="submit"]::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(0, 197, 179, 0.4);
+        }
+
+        button[type="submit"]:hover::before {
+            opacity: 1;
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        /* Register link */
+        .register-link {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 13px;
+            color: var(--muted);
+            letter-spacing: 0.03em;
+        }
+
+        .register-link a {
+            color: var(--teal);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .register-link a::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--teal);
+            transition: width 0.3s;
+        }
+
+        .register-link a:hover::after { width: 100%; }
+
+        /* Subtle wave at bottom */
+        .wave-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: linear-gradient(to top, rgba(0, 80, 130, 0.15), transparent);
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="grid"></div>
+<div class="wave-footer"></div>
+
+<div class="card">
+    <div class="brand">
+        <div class="brand-icon">
+            <!-- Wave / resort icon -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 19c1.5 0 2.5-1 4-1s2.5 1 4 1 2.5-1 4-1 2.5 1 4 1v2c-1.5 0-2.5-1-4-1s-2.5 1-4 1-2.5-1-4-1-2.5 1-4 1v-2zm0-4c1.5 0 2.5-1 4-1s2.5 1 4 1 2.5-1 4-1 2.5 1 4 1v2c-1.5 0-2.5-1-4-1s-2.5 1-4 1-2.5-1-4-1-2.5 1-4 1v-2zm8-9l2-2 2 2 3-3 1.4 1.4L15 9.8l-3-3-3 3-1.4-1.4L10 6z"/>
+            </svg>
+        </div>
+        <div class="brand-name">Ocean View Resort</div>
+        <div class="brand-title">Welcome Back</div>
+    </div>
+
+    <form action="login" method="post">
+        <div class="form-group">
+            <label class="form-label">Username</label>
+            <div class="input-wrapper">
+                <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <input type="text" name="username" placeholder="Enter your username" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-wrapper">
+                <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <input type="password" name="password" placeholder="Enter your password" required>
+            </div>
+        </div>
+
+        <div class="forgot"><a href="#">Forgot password?</a></div>
+
+        <button type="submit">Sign In</button>
+    </form>
+
+    <div class="divider"><div class="divider-dot"></div></div>
+
+    <div class="register-link">
+        Don't have an account? <a href="Register.jsp">Create one</a>
+    </div>
+</div>
+
+</body>
+</html>
