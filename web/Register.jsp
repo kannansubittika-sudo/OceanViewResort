@@ -23,7 +23,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
+            overflow: auto;
             position: relative;
         }
 
@@ -388,7 +388,7 @@
     <div class="divider"><div class="divider-dot"></div></div>
 
     <div class="link">
-        Already have an account? <a href="login.jsp">Sign In</a>
+        Already have an account? <a href="login.jsp">Login</a>
     </div>
 </div>
 

@@ -386,7 +386,7 @@
 
         <div class="forgot"><a href="#">Forgot password?</a></div>
 
-        <button type="submit">Sign In</button>
+        <button type="submit">Login</button>
     </form>
 
     <div class="divider"><div class="divider-dot"></div></div>

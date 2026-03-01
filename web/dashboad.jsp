@@ -688,7 +688,7 @@
     <nav class="sidebar-nav">
         <div class="nav-section-label">Main</div>
 
-        <a href="dashboard.jsp" class="nav-item active">
+        <a href="dashboad.jsp" class="nav-item active">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
             Dashboard
         </a>
@@ -709,19 +709,19 @@
             Guests
         </a>
 
-        <a href="rooms.jsp" class="nav-item">
+        <a href="Rooms.jsp" class="nav-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             Rooms
         </a>
 
         <div class="nav-section-label">Finance</div>
 
-        <a href="billing.jsp" class="nav-item">
+        <a href="Billing.jsp" class="nav-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
             Billing
         </a>
 
-        <a href="reports.jsp" class="nav-item">
+        <a href="Reports.jsp" class="nav-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
             Reports
         </a>
@@ -1023,14 +1023,14 @@
                         <div class="action-name">Guest Records</div>
                         <div class="action-desc">View all guests</div>
                     </a>
-                    <a href="reports.jsp" class="action-card">
+                    <a href="Reports.jsp" class="action-card">
                         <div class="action-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
                         </div>
                         <div class="action-name">Reports</div>
                         <div class="action-desc">View analytics</div>
                     </a>
-                    <a href="rooms.jsp" class="action-card">
+                    <a href="Rooms.jsp" class="action-card">
                         <div class="action-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                         </div>

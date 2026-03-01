@@ -4,13 +4,19 @@
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
             <file>file:/C:/Users/ADMIN/Documents/NetBeansProjects/Project1/web/WEB-INF/web.xml</file>
-            <file>file:/C:/Users/ADMIN/Documents/NetBeansProjects/Project1/src/java/com/myapp/controller/LoginServlet.java</file>
+            <file>file:/C:/Users/ADMIN/Documents/NetBeansProjects/Project1/src/java/com/myapp/controller/RoomsServlet.java</file>
             <file>file:/C:/Users/ADMIN/Documents/NetBeansProjects/Project1/web/Register.jsp</file>
-            <file>file:/C:/Users/ADMIN/Documents/NetBeansProjects/Project1/web/login.jsp</file>
-            <file>file:/C:/Users/ADMIN/Documents/NetBeansProjects/Project1/src/java/com/myapp/controller/RegisterServlet.java</file>
+            <file>file:/C:/Users/ADMIN/Documents/NetBeansProjects/Project1/web/help.jsp</file>
             <file>file:/C:/Users/ADMIN/Documents/NetBeansProjects/Project1/Subi_project1.xml</file>
+            <file>file:/C:/Users/ADMIN/Documents/NetBeansProjects/Project1/web/Billing.jsp</file>
             <file>file:/C:/Users/ADMIN/Documents/NetBeansProjects/Project1/web/dashboad.jsp</file>
             <file>file:/C:/Users/ADMIN/Documents/NetBeansProjects/Project1/web/META-INF/context.xml</file>
+            <file>file:/C:/Users/ADMIN/Documents/NetBeansProjects/Project1/src/java/com/myapp/controller/LoginServlet.java</file>
+            <file>file:/C:/Users/ADMIN/Documents/NetBeansProjects/Project1/web/Rooms.jsp</file>
+            <file>file:/C:/Users/ADMIN/Documents/NetBeansProjects/Project1/web/login.jsp</file>
+            <file>file:/C:/Users/ADMIN/Documents/NetBeansProjects/Project1/web/guests.jsp</file>
+            <file>file:/C:/Users/ADMIN/Documents/NetBeansProjects/Project1/web/index.jsp</file>
+            <file>file:/C:/Users/ADMIN/Documents/NetBeansProjects/Project1/src/java/com/myapp/controller/RegisterServlet.java</file>
         </group>
     </open-files>
 </project-private>
