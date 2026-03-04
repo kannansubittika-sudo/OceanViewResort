@@ -1,3 +1,5 @@
+<%@ page import="java.time.LocalDate" %>
+<%@ page import="java.time.format.DateTimeFormatter" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -756,8 +758,13 @@
     <div class="topbar">
         <div class="topbar-left">
             <h1>Good Morning, Admin ?</h1>
-            <p>Sunday, 22 February 2026 · Ocean View Resort, Galle</p>
+            
         </div>
+        <div class="date">
+    <%= java.time.LocalDate.now()
+        .format(java.time.format.DateTimeFormatter.ofPattern("dd MMMM yyyy")) %>
+</div>
+
         <div class="topbar-right">
             <div class="search-box">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
