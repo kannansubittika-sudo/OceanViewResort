@@ -1,3 +1,29 @@
+<%@ page import="java.time.LocalDate,java.time.LocalTime,java.time.format.DateTimeFormatter" %>
+
+<%
+    // Dynamic Greeting
+    LocalTime now = LocalTime.now();
+    String greeting;
+
+    if(now.getHour() < 12){
+        greeting = "Good Morning";
+    } else if(now.getHour() < 17){
+        greeting = "Good Afternoon";
+    } else {
+        greeting = "Good Evening";
+    }
+
+    // Dynamic Date
+    LocalDate today = LocalDate.now();
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy");
+    String formattedDate = today.format(formatter);
+%>
+
+
+
+
+
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -755,8 +781,12 @@
     <!-- Top Bar -->
     <div class="topbar">
         <div class="topbar-left">
-            <h1>Good Morning, Admin ?</h1>
-            <p>Sunday, 22 February 2026 · Ocean View Resort, Galle</p>
+            <div class="topbar-left">
+    <h1>Good Morning, Admin ?</h1>
+    
+    <!-- REPLACE ONLY THIS LINE -->
+    <p><%= formattedDate %> · Ocean View Resort, Galle</p>
+</div>
         </div>
         <div class="topbar-right">
             <div class="search-box">
