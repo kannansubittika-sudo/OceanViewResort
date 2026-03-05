@@ -27,5 +27,27 @@
         <servlet-name>Login</servlet-name>
         <url-pattern>/login</url-pattern>
     </servlet-mapping>
+    
+        <servlet>
+        <servlet-name>AddReservation</servlet-name>
+        <servlet-class>com.myapp.controller.AddReservationServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>AddReservation</servlet-name>
+        <url-pattern>/addReservation</url-pattern>
+    </servlet-mapping>
+    
+        <servlet>
+        <servlet-name>ViewReservation</servlet-name>
+        <servlet-class>com.myapp.controller.ViewReservationServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ViewReservation</servlet-name>
+        <url-pattern>/viewReservation</url-pattern>
+    </servlet-mapping>
+    
+    
 
 </web-app>
