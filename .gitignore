@@ -1,0 +1,14 @@
+
+# Ignore build and distribution folders
+/build/
+/dist/
+
+# Ignore compiled Java classes
+*.class
+
+# Ignore WAR files
+*.war
+
+# Ignore temporary or lock files
+*.log
+*.LCK*
